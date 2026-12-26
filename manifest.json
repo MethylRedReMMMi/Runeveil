@@ -1,6 +1,6 @@
 {
   "name": "Runeveil",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "manifest_version": 1,
   "description": "动态地火、毒沼、冰面和护盾，支持手绘范围、调色和预设导入。",
   "icon": "/Runeveil/icon.svg",
