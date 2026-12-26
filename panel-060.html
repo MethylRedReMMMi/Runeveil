@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Runeveil</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #0d1116;
+      color: #ece7dc;
+      font:
+        14px/1.5 "Microsoft YaHei",
+        sans-serif;
+      --gold: #ebc582;
+      --edge: #353b41;
+    }
+    body:not(.plug) {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      height: 100dvh;
+    }
+    aside {
+      background: #171c22;
+      padding: 20px;
+      overflow: auto;
+      border-right: 1px solid var(--edge);
+    }
+    header,
+    .row,
+    footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    header {
+      font:
+        bold 21px Georgia,
+        serif;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+    header svg {
+      width: 33px;
+      stroke: var(--gold);
+    }
+    small,
+    output {
+      color: var(--gold);
+      font: 12px monospace;
+      letter-spacing: 1px;
+      margin-left: auto;
+    }
+    button,
+    input,
+    select {
+      color: inherit;
+      font: inherit;
+      min-width: 0;
+    }
+    button,
+    select,
+    input[type="text"] {
+      background: #222932;
+      border: 1px solid #39414a;
+      border-radius: 7px;
+      padding: 9px;
+      cursor: pointer;
+    }
+    button:hover,
+    button.on {
+      color: var(--gold);
+      background: #393129;
+      border-color: #b09060;
+    }
+    button.on {
+      box-shadow: inset 0 0 0 1px #b0906044;
+    }
+    button:active {
+      transform: translateY(1px);
+    }
+    select,
+    .row > * {
+      flex: 1;
+    }
+    h4 {
+      font-weight: 500;
+      font-size: 12px;
+      color: #acb3bd;
+      letter-spacing: 1.5px;
+      margin: 17px 0 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .grid button {
+      padding: 10px 0;
+    }
+    .grid svg {
+      display: block;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5;
+      width: 28px;
+      height: 28px;
+      margin: 0 auto 5px;
+    }
+    #mini {
+      width: 100%;
+      height: 112px;
+      display: block;
+      background:
+        repeating-linear-gradient(90deg, #ffffff0b 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(#ffffff0b 0 1px, transparent 1px 32px),
+        #0b1016;
+      border-radius: 8px;
+      border: 1px solid var(--edge);
+    }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #b8bec7;
+      font-size: 13px;
+    }
+    input[type="color"] {
+      width: 34px;
+      height: 31px;
+      background: none;
+      padding: 0;
+      border: none;
+      cursor: pointer;
+    }
+    input[type="range"] {
+      accent-color: var(--gold);
+      width: 60%;
+      margin: 8px 0;
+    }
+    b {
+      font: 12px monospace;
+      color: #ddd;
+    }
+    #sw {
+      margin: 9px 0 14px;
+      gap: 7px;
+    }
+    #sw button {
+      height: 22px;
+      border-radius: 5px;
+      border: 1px solid #ffffff40;
+    }
+    hr {
+      margin: 18px 0;
+      border: 0;
+      border-bottom: 1px solid var(--edge);
+    }
+    .primary,
+    .primary:hover {
+      background: var(--gold);
+      color: #19150f;
+      font-weight: bold;
+      border-color: transparent;
+    }
+    #note {
+      font-size: 12px;
+      color: #b6c1cc;
+      min-height: 20px;
+      margin: 8px 0;
+    }
+    #save {
+      flex: 0 0 auto;
+    }
+    #del {
+      flex: 0 0 40px;
+    }
+    #title {
+      width: 100%;
+      cursor: text;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 20px 24px;
+      gap: 16px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    nav strong {
+      font:
+        18px Georgia,
+        serif;
+      margin-right: auto;
+      letter-spacing: 2px;
+    }
+    nav button {
+      font-size: 13px;
+      padding: 8px 14px;
+    }
+    article {
+      position: relative;
+      flex: 1;
+      min-height: 350px;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid #434544;
+    }
+    article canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    footer {
+      color: #9ea8ae;
+      font-size: 13px;
+    }
+    footer button:first-of-type {
+      margin-left: auto;
+    }
+    .plug #demo,
+    .plug main,
+    body:not(.plug) #room {
+      display: none;
+    }
+    .plug aside {
+      padding: 12px;
+    }
+    .plug header {
+      margin-bottom: 9px;
+    }
+    .plug #mini {
+      height: 75px;
+    }
+    .plug h4 {
+      margin: 8px 0 4px;
+    }
+    .plug hr {
+      margin: 8px 0;
+    }
+    .plug button {
+      padding: 6px;
+    }
+    .plug #sw {
+      margin: 5px 0;
+    }
+    .plug .grid svg {
+      width: 22px;
+      height: 22px;
+    }
+    #room > button {
+      width: 100%;
+      margin-bottom: 6px;
+    }
+    #room p {
+      font-size: 12px;
+      color: #aab4bf;
+      margin: 6px 0;
+    }
+    @media (max-width: 780px) {
+      body:not(.plug) {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+      }
+      main {
+        order: -1;
+        padding: 10px;
+        gap: 8px;
+      }
+      article {
+        min-height: 300px;
+      }
+      nav strong {
+        display: none;
+      }
+      nav button {
+        padding: 6px 10px;
+      }
+      footer {
+        font-size: 11px;
+      }
+      aside {
+        overflow: visible;
+      }
+    }
+    .plug aside {
+      padding: 9px;
+    }
+    .plug #mini {
+      height: 62px;
+    }
+    .plug #note {
+      margin: 4px 0;
+    }
+    .plug #room p {
+      margin: 3px 0;
+      font-size: 11px;
+    }
+    .plug h4 {
+      margin: 5px 0 3px;
+    }
+    .plug select,
+    .plug input[type="text"] {
+      padding: 6px;
+    }
+    .plug header {
+      margin-bottom: 4px;
+    }
+    .plug input[type="range"] {
+      margin: 5px 0;
+    }
+    .plug hr {
+      margin: 5px 0;
+    }
+    .plug button {
+      padding: 5px;
+    }
+    .resize,
+    .import {
+      margin-top: 7px;
+      font-size: 12px;
+    }
+    .resize span {
+      color: #b8bec7;
+    }
+    .resize button,
+    .import button {
+      padding: 5px;
+    }
+    body:not(.plug) h4 {
+      margin: 10px 0 5px;
+    }
+    body:not(.plug) hr {
+      margin: 10px 0;
+    }
+    .plug #room {
+      background: #171c22;
+      padding: 6px 0;
+    }
+    .plug aside {
+      height: 100dvh;
+    }
+    .plug #sw {
+      margin: 3px 0;
+    }
+    .plug #room p {
+      display: none;
+    }
+    .plug #note {
+      font-size: 11px;
+    }
+    #load {
+      color: #ebc582;
+    }
+    .plug #mini {
+      height: 50px;
+    }
+    .plug #note {
+      line-height: 1.2;
+      min-height: 14px;
+    }
+    .plug .resize,
+    .plug .import {
+      margin-top: 3px;
+    }
+    .plug #room {
+      padding: 1px 0;
+    }
+    .plug #room button {
+      margin-bottom: 3px;
+    }
+    .plug label input[type="range"] {
+      margin: 2px 0;
+    }
+    .plug #room button {
+      margin-bottom: 2px;
+    }
+    #previewBox {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      place-items: center;
+      height: 108px;
+      overflow: hidden;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(90deg, #ffffff0b 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(#ffffff0b 0 1px, transparent 1px 32px),
+        #0b1016;
+    }
+    .plug #previewBox {
+      height: 84px;
+    }
+    #previewBox #mini {
+      display: block;
+      background: none;
+      border: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #previewBox #mini.round {
+      width: 108px;
+      height: 108px;
+      aspect-ratio: 1/1;
+    }
+    .plug #previewBox #mini.round {
+      width: 84px;
+      height: 84px;
+    }
+    #room .primary,
+    #room .primary:hover {
+      background: #f1c971;
+      color: #211808;
+      border: 0;
+      font-weight: bold;
+    }
+    #room .primary:hover {
+      background: #ffdf91;
+    }
+    #shieldHint {
+      margin: 5px 0 0;
+      font-size: 12px;
+      color: #ebc582;
+      text-align: center;
+    }
+    #shieldMenu {
+      position: fixed;
+      z-index: 20;
+      background: #252c35;
+      color: #ffda88;
+      border: 1px solid #b18b51;
+      box-shadow: 0 4px 15px #0008;
+      padding: 9px 16px;
+    }
+    .plug #room button {
+      font-size: 13px;
+      padding: 5px 2px;
+    }
+    .plug #room .row + .row {
+      margin-top: 2px;
+    }
+    .plug #room .row button {
+      margin: 0;
+    }
+    .plug h4 {
+      margin: 3px 0 2px;
+    }
+    .plug #note {
+      margin: 2px 0;
+    }
+    .plug #kinds button {
+      padding: 3px;
+    }
+    .plug #sw button {
+      height: 17px;
+    }
+    .plug header {
+      margin-bottom: 1px;
+    }
+    .plug aside {
+      padding: 6px 9px;
+    }
+  </style>
+  <aside>
+    <header>
+      <svg viewBox="0 0 32 32" fill="none" stroke-width="1.6">
+        <path d="m16 2 11 15-11 13L5 17Z M2 11l14 12 14-12M16 2v14" />
+        <circle cx="16" cy="16" r="3" /></svg
+      >Runeveil<small>v0.6.0</small>
+    </header>
+    <div id="previewBox">
+      <canvas id="mini" width="128" height="128"></canvas>
+    </div>
+    <h4>特效预设</h4>
+    <div class="row">
+      <select id="list" aria-label="预设"></select
+      ><button id="del" title="删除自定义预设">−</button>
+    </div>
+    <h4>基础效果</h4>
+    <div class="grid" id="kinds"></div>
+    <h4>色彩</h4>
+    <div class="row">
+      <label>主色<input type="color" id="a" /><b id="ca"></b></label
+      ><label>高光<input type="color" id="b" /><b id="cb"></b></label>
+    </div>
+    <div class="row" id="sw"></div>
+    <label
+      >速度　<input id="s" type="range" min=".1" max="3" step=".05" /><output
+        id="speed"
+      ></output
+    ></label>
+    <label
+      >浓度　<input id="o" type="range" min="5" max="100" /><output
+        id="opacity"
+      ></output
+    ></label>
+    <label
+      >纹理　<input id="z" type="range" min=".3" max="3" step=".05" /><output
+        id="scale"
+      ></output
+    ></label>
+    <label title="从图形边缘向内渐隐，宽度为范围短边的百分比"
+      >虚化　<input id="edge" type="range" min="0" max="45" step="1" /><output
+        id="fade"
+      ></output
+    ></label>
+    <div class="row resize">
+      <span id="target">当前区域</span><button id="less">− 20%</button
+      ><button id="more">＋ 25%</button>
+    </div>
+    <hr />
+    <div class="row">
+      <input
+        type="text"
+        placeholder="新预设名称"
+        id="title"
+        maxlength="24"
+      /><button id="save" class="primary">另存预设</button>
+    </div>
+    <div class="row import">
+      <button id="load">导入特效</button><button id="export">导出配方</button>
+    </div>
+    <input id="asset" type="file" hidden accept=".png,.webp,.jpg,.jpeg,.json" />
+    <div id="note" role="status"></div>
+    <section id="room">
+      <div class="row">
+        <button class="primary" id="brush">自由画笔</button>
+        <button class="primary" id="arm" title="连续附加当前配方，再点关闭">
+          图形绘画
+        </button>
+      </div>
+      <div class="row">
+        <button id="move">移动特效</button><button id="apply">应用到所选</button
+        ><button id="remove">移除特效</button>
+      </div>
+    </section>
+    <div id="shieldHint">右键护罩或锁链可破坏与恢复</div>
+  </aside>
+  <main>
+    <nav>
+      <strong>试炼场</strong><button class="on">自由画笔</button
+      ><button>圆形</button><button>矩形</button><button>锥形</button><button>直线</button>
+    </nav>
+    <article>
+      <canvas id="stone"></canvas><canvas id="map"></canvas
+      ><canvas id="ink"></canvas>
+    </article>
+    <footer>
+      <span>拖动绘制 · 单击选区调大小 · Esc 取消</span
+      ><button id="undo">撤销</button><button id="wipe">清空</button
+      ><button id="reset">示例</button>
+    </footer>
+  </main>
+  <script src="ui-060.js"></script>
+</html>

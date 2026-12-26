@@ -1,14 +1,14 @@
 {
   "name": "Runeveil",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "manifest_version": 1,
-  "description": "动态地火、毒沼、冰面和护盾，支持手绘范围、调色和预设导入。",
+  "description": "沿笔迹、直线和多边形边缘绘制灵魂锁链，右键断开或恢复。支持地火、酸液、冰面和护罩。",
   "icon": "/Runeveil/icon.svg",
-  "background_url": "/Runeveil/bg-052.html",
+  "background_url": "/Runeveil/bg-060.html",
   "action": {
     "title": "Runeveil",
     "icon": "/Runeveil/icon.svg",
-    "popover": "/Runeveil/panel-052.html",
+    "popover": "/Runeveil/panel-060.html",
     "width": 360,
     "height": 660
   }
