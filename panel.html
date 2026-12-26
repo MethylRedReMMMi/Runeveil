@@ -387,15 +387,102 @@
     .plug #room button {
       margin-bottom: 2px;
     }
+    #previewBox {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      place-items: center;
+      height: 108px;
+      overflow: hidden;
+      border-radius: 8px;
+      background:
+        repeating-linear-gradient(90deg, #ffffff0b 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(#ffffff0b 0 1px, transparent 1px 32px),
+        #0b1016;
+    }
+    .plug #previewBox {
+      height: 84px;
+    }
+    #previewBox #mini {
+      display: block;
+      background: none;
+      border: 0;
+      width: 100%;
+      height: 100%;
+    }
+    #previewBox #mini.round {
+      width: 108px;
+      height: 108px;
+      aspect-ratio: 1/1;
+    }
+    .plug #previewBox #mini.round {
+      width: 84px;
+      height: 84px;
+    }
+    #room .primary,
+    #room .primary:hover {
+      background: #f1c971;
+      color: #211808;
+      border: 0;
+      font-weight: bold;
+    }
+    #room .primary:hover {
+      background: #ffdf91;
+    }
+    #shieldHint {
+      margin: 5px 0 0;
+      font-size: 12px;
+      color: #ebc582;
+      text-align: center;
+    }
+    #shieldMenu {
+      position: fixed;
+      z-index: 20;
+      background: #252c35;
+      color: #ffda88;
+      border: 1px solid #b18b51;
+      box-shadow: 0 4px 15px #0008;
+      padding: 9px 16px;
+    }
+    .plug #room button {
+      font-size: 13px;
+      padding: 5px 2px;
+    }
+    .plug #room .row + .row {
+      margin-top: 2px;
+    }
+    .plug #room .row button {
+      margin: 0;
+    }
+    .plug h4 {
+      margin: 3px 0 2px;
+    }
+    .plug #note {
+      margin: 2px 0;
+    }
+    .plug #kinds button {
+      padding: 3px;
+    }
+    .plug #sw button {
+      height: 17px;
+    }
+    .plug header {
+      margin-bottom: 1px;
+    }
+    .plug aside {
+      padding: 6px 9px;
+    }
   </style>
   <aside>
     <header>
       <svg viewBox="0 0 32 32" fill="none" stroke-width="1.6">
         <path d="m16 2 11 15-11 13L5 17Z M2 11l14 12 14-12M16 2v14" />
         <circle cx="16" cy="16" r="3" /></svg
-      >符纹工坊<small>RUNEVEIL</small>
+      >符纹工坊<small>RUNEVEIL 0.5.1</small>
     </header>
-    <canvas id="mini" width="420" height="160"></canvas>
+    <div id="previewBox">
+      <canvas id="mini" width="128" height="128"></canvas>
+    </div>
     <h4>特效预设</h4>
     <div class="row">
       <select id="list" aria-label="预设"></select
@@ -448,16 +535,18 @@
     <input id="asset" type="file" hidden accept=".png,.webp,.jpg,.jpeg,.json" />
     <div id="note" role="status"></div>
     <section id="room">
-      <button class="primary" id="brush">自由画笔 · 拖动圈选</button
-      ><button id="arm">下一次原版绘图生效 / 取消</button>
       <div class="row">
-        <button id="apply">应用到所选</button
-        ><button id="remove">移除所选特效</button>
+        <button class="primary" id="brush">自由画笔</button>
+        <button class="primary" id="arm" title="连续附加当前配方，再点关闭">
+          图形绘画
+        </button>
       </div>
-      <p>
-        自动附加有效期 2 分钟。请用原版绘图工具画图形，徽标 1 表示正在等待。
-      </p>
+      <div class="row">
+        <button id="move">移动特效</button><button id="apply">应用到所选</button
+        ><button id="remove">移除特效</button>
+      </div>
     </section>
+    <div id="shieldHint">右键护罩可击碎，在原位置右键可恢复</div>
   </aside>
   <main>
     <nav>
@@ -474,5 +563,5 @@
       ><button id="reset">示例</button>
     </footer>
   </main>
-  <script src="ui.js?v=0.4.1"></script>
+  <script src="ui-051.js"></script>
 </html>
