@@ -1,14 +1,14 @@
 {
-  "name": "Runeveil · 符纹工坊",
+  "name": "Runeveil",
   "version": "0.3.1",
   "manifest_version": 1,
   "description": "动态地火、毒沼、冰面和护盾，支持手绘范围、调色和预设导入。",
-  "icon": "/runeveil/icon.svg",
-  "background_url": "/runeveil/bg.html",
+  "icon": "/Runeveil/icon.svg",
+  "background_url": "/Runeveil/bg.html",
   "action": {
     "title": "符纹工坊",
-    "icon": "/runeveil/icon.svg",
-    "popover": "/runeveil/panel.html",
+    "icon": "/Runeveil/icon.svg",
+    "popover": "/Runeveil/panel.html",
     "width": 360,
     "height": 660
   }
