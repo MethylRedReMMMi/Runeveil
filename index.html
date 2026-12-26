@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runeveil · 符纹工坊安装</title><link rel="icon" href="./icon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;color:#efe9dc;background:radial-gradient(ellipse at 50% 0,#23313b,transparent 70%),#0e1319;font:16px/1.8 system-ui,sans-serif}main{width:min(620px,92vw);padding:36px 0}header{display:flex;align-items:center;gap:14px;color:#ebc582;letter-spacing:3px;font:20px Georgia}img{width:39px}small{margin-left:auto;font:13px monospace;color:#acbac2}h1{font-size:clamp(25px,5vw,36px);margin:22px 0 6px}p,ol{color:#bbc6ce}ol{padding-left:24px}li{padding:5px 0}section{padding:20px;border:1px solid #47525c;background:#182128;border-radius:14px;margin:26px 0}input,button{border-radius:7px;padding:13px;width:100%;font-size:15px}input{font:14px monospace;color:#edf4fa;background:#0d151b;border:1px solid #46535e}button{margin-top:12px;background:#ebc582;color:#1c1713;font-weight:700;cursor:pointer;border:none}button:disabled{opacity:.4;cursor:wait}a{color:#ebc582;text-underline-offset:5px}#status{font-size:14px;margin:0 0 12px}footer{display:flex;justify-content:space-between;font-size:14px}strong{color:white}
+</style>
+<main>
+<header><img src="./icon.svg" alt="">RUNEVEIL<small>v0.3.1</small></header>
+<h1>安装符纹工坊</h1>
+<p>在 Owlbear Rodeo 地图上绘制地火、毒沼、冰面和护盾。</p>
+<section>
+<p id="status" role="status">正在检查插件文件…</p>
+<input readonly id="url" aria-label="安装链接" onclick="this.select()">
+<button id="copy" disabled>复制安装链接</button>
+<a id="fix" hidden download="manifest.json">下载修正后的 manifest.json</a>
+</section>
+<ol>
+<li>复制上方链接，打开 <a href="https://www.owlbear.rodeo/" target="_blank" rel="noopener">Owlbear Rodeo</a> 并登录。</li>
+<li>在个人资料页选择 <strong>Add Extension</strong>，粘贴链接并添加。</li>
+<li>在房间的扩展设置里启用 <strong>Runeveil · 符纹工坊</strong>，打开场景后点击符纹图标。</li>
+</ol>
+<footer><a href="./panel.html">打开特效试炼场</a><a href="./manifest.json">查看安装清单</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),base=new URL('./',location.href),url=new URL('manifest.json',base),statusEl=el('status'),copy=el('copy')
+async function check(){
+ if(location.protocol==='file:'){statusEl.textContent='这是本地预览。请上传到 GitHub 并开启 Pages，再从 Pages 网址打开此页。';return}
+ const fetchText=async path=>{
+  const res=await fetch(new URL(path,base),{cache:'no-store'})
+  if(!res.ok)throw Error(path+' · HTTP '+res.status)
+  return res.text()
+ }
+ const m=JSON.parse(await fetchText('manifest.json'))
+ const path=name=>new URL(name,base).pathname
+ if(m.name!=='Runeveil · 符纹工坊'||!m.action)throw Error('安装清单不匹配')
+ if(m.background_url!==path('bg.html')||m.icon!==path('icon.svg')||m.action.icon!==path('icon.svg')||m.action.popover!==path('panel.html')){
+  m.background_url=path('bg.html');m.action.popover=path('panel.html');m.icon=m.action.icon=path('icon.svg')
+  const link=el('fix');link.href=URL.createObjectURL(new Blob([JSON.stringify(m,null,2)],{type:'application/json'}));link.hidden=false
+  statusEl.textContent='当前路径和清单不一致。请下载下方文件，替换仓库根目录的同名文件，等 Pages 重新发布后刷新。'
+  return
+ }
+ await Promise.all([['bg.html','bg.js'],['panel.html','ui.js'],['icon.svg','<svg'],['ui.js','Runeveil-1'],['bg.js','io.runeveil.fx']].map(async ([file,marker])=>{
+  if(!(await fetchText(file)).includes(marker))throw Error(file+' 内容不匹配')
+ }))
+ statusEl.textContent='插件文件检查通过，可复制下方安装链接。'
+ el('url').value=url.href;copy.disabled=false
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(url.href);copy.textContent='已复制安装链接'}catch{el('url').select();statusEl.textContent='链接已选中，请按 Ctrl+C 或 ⌘C 复制。'}}
+}
+check().catch(e=>statusEl.textContent='文件检查未通过，请检查上传内容或稍后刷新。'+e.message)
+</script></html>
